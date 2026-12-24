@@ -31,12 +31,11 @@ tree.
 - Alveo U250 support is in progress. `hw/projects/U250` contains a Vivado
   2024.2 project that uses the DRAM Bender sources of the U200, with 32K
   instruction memory and constraints for dual x8 UDIMM and dual x4 RDIMM
-  configurations. On the software side the U250 is driven like a U200: the
-  DDR4 program target and the U200 board configuration apply to it as-is. The
-  dual x8 UDIMM configuration has passed read/write tests on hardware.
-  Prebuilt bitstreams are pending.
+  configurations. In software, `BoardType.U250` selects it, and its programs
+  use `DDR4Target`. The dual x8 UDIMM configuration has passed read/write tests
+  on hardware. Prebuilt bitstreams are pending.
 - Program instruction capacities are now board-specific and documented: 32K
-  instructions on U200 and U50, 128K on U55C (see the [ISA reference](isa.md)).
+  instructions on U200, U250, and U50, 128K on U55C (see the [ISA reference](isa.md)).
 - The HBM2 images expose 16 channels per board. The U55C additionally exposes
   2 stack IDs (SIDs) and channel broadcast.
 - Prebuilt bitstreams moved out of the main repository into the
@@ -87,7 +86,7 @@ compiled directly via a hand-written Makefile, depended on Boost
 - **Board configuration registry.** Hardware constants (instruction capacity,
   DRAM command slot timing, channel/pseudo-channel/SID counts, capability
   flags) live in one C++ `BoardConfig` registry, exposed to Python as
-  `board_configs.U200/U50/U55C`. Python no longer maintains a second set of
+  `board_configs.U200/U250/U50/U55C`. Python no longer maintains a second set of
   hardware constants.
 - **Program construction.** The raw `SMC_*` instruction encoders remain, and
   Python adds a `ProgramBuilder` with register allocation and named reserved

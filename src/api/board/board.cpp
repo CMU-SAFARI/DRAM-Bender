@@ -564,6 +564,9 @@ std::unique_ptr<IBoard> create_board(BoardType board_type,
       return std::make_unique<HBM2U50>(std::move(pci_bdf), xdma_channel, host_interface);
     case BoardType::U55C:
       return std::make_unique<HBM2U55C>(std::move(pci_bdf), xdma_channel, host_interface);
+    case BoardType::U250:
+      return std::unique_ptr<DDR4>(new DDR4(
+          std::move(pci_bdf), xdma_channel, host_interface, get_board_config(BoardType::U250)));
   }
 
   throw std::runtime_error("Unsupported board type requested.");

@@ -124,6 +124,19 @@ def test_board_configs_are_bound_immutable_defaults() -> None:
             False,
         ),
         (
+            board_configs.U250,
+            "U250",
+            BoardType.U250,
+            MemoryType.DDR4,
+            32768,
+            1.5,
+            0,
+            0,
+            0,
+            False,
+            False,
+        ),
+        (
             board_configs.U50,
             "U50",
             BoardType.U50,
@@ -298,6 +311,7 @@ def test_open_board_accepts_targets_and_board_type() -> None:
         open_board(HBM2U55CTarget(), "0000:81:00.0", 1, HostInterface.XDMA)
         open_board(BoardType.U200, "0001:01:00.0", 2, HostInterface.XDMA)
         open_board(board_configs.U50, "0000:82:00.0", 3, HostInterface.XDMA)
+        open_board(board_configs.U250, "0000:01:00.0", 1, HostInterface.XDMA)
     finally:
         board_api._native_open_board = original_native_open_board
 
@@ -307,6 +321,7 @@ def test_open_board_accepts_targets_and_board_type() -> None:
             (BoardType.U55C, "0000:81:00.0", 1, HostInterface.XDMA),
             (BoardType.U200, "0001:01:00.0", 2, HostInterface.XDMA),
             (BoardType.U50, "0000:82:00.0", 3, HostInterface.XDMA),
+            (BoardType.U250, "0000:01:00.0", 1, HostInterface.XDMA),
         ],
         f"unexpected open_board dispatch calls: {calls}",
     )

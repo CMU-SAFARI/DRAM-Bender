@@ -967,7 +967,8 @@ NB_MODULE(_core, m) {
   nb::enum_<BoardType>(m, "BoardType")
       .value("U200", BoardType::U200)
       .value("U50", BoardType::U50)
-      .value("U55C", BoardType::U55C);
+      .value("U55C", BoardType::U55C)
+      .value("U250", BoardType::U250);
 
   nb::enum_<MemoryType>(m, "MemoryType")
       .value("DDR4", MemoryType::DDR4)

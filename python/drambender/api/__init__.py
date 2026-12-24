@@ -3,7 +3,7 @@
 Submodules:
 
   - api.board      — Board classes, BoardType, HostInterface, open_board, ...
-  - api.board_configs — Canonical U200, U50, and U55C BoardConfig objects.
+  - api.board_configs — Canonical U200, U250, U50, and U55C BoardConfig objects.
   - api.execution  — VM / trace types: ExecutionResult, DRAMCommandTrace, ...
   - api.program    — ProgramBuilder, DDR4Target, HBM2Target, program_template;
                      DRAM command factories in `api.program.instructions`;

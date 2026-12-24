@@ -22,6 +22,8 @@ class BoardType(enum.Enum):
 
     U55C = 2
 
+    U250 = 3
+
 class MemoryType(enum.Enum):
     DDR4 = 0
 

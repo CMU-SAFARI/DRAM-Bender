@@ -119,6 +119,13 @@ int main() {
   require(u200.summary().find("HBM channels") == std::string::npos,
           "DDR4 summary should not print HBM-only fields");
 
+  const BoardConfig& u250 = get_board_config(BoardType::U250);
+  require(u250.name == "U250", "unexpected U250 name");
+  require(to_string(BoardType::U250) == "U250", "unexpected U250 board type name");
+  require(u250.memory_type == MemoryType::DDR4, "U250 must use DDR4");
+  require(u250.instruction_capacity == 32768, "unexpected U250 instruction capacity");
+  require(close_enough(u250.dram_command_slot_ns, 1.5), "unexpected U250 command slot");
+
   const BoardConfig& u50 = get_board_config(BoardType::U50);
   require(u50.memory_type == MemoryType::HBM2, "U50 must use HBM2");
   require(u50.instruction_capacity == 32768,
@@ -137,7 +144,7 @@ int main() {
   require(u55c.power_telemetry_supported,
           "U55C must advertise power telemetry");
 
-  for (const BoardConfig* config : {&u200, &u50, &u55c}) {
+  for (const BoardConfig* config : {&u200, &u250, &u50, &u55c}) {
     require(config->dram_slots_per_fabric_cycle == 4,
             "unexpected DRAM slots per fabric cycle");
     require(config->readback_buffer_capacity == 1024,

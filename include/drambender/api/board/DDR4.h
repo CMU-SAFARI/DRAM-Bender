@@ -15,7 +15,19 @@ class DDR4 : public IBoard {
        HostInterface host_interface = HostInterface::XDMA);
 
  protected:
-  explicit DDR4(std::unique_ptr<IHostInterface> host_interface);
+  explicit DDR4(std::unique_ptr<IHostInterface> host_interface,
+                const BoardConfig& board_config = get_board_config(BoardType::U200));
+
+ private:
+  DDR4(std::string pci_bdf,
+       int xdma_channel,
+       HostInterface host_interface,
+       const BoardConfig& board_config);
+
+  friend std::unique_ptr<IBoard> create_board(BoardType board_type,
+                                              std::string pci_bdf,
+                                              int xdma_channel,
+                                              HostInterface host_interface);
 };
 
 }  // namespace DRAMBender

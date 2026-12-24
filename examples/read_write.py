@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read and write one row on an Alveo U200, U50, or U55C.
+"""Read and write one row on an Alveo U200, U250, U50, or U55C.
 
 The same target-aware DRAM Bender programs are used for DDR4 and HBM2. The
 selected board changes the memory target and, for HBM2, how the paired
@@ -13,6 +13,7 @@ import numpy as np
 
 import drambender
 from drambender.api import (
+    BoardType,
     DDR4Target,
     HBM2,
     HBM2Target,
@@ -42,7 +43,7 @@ def parse_u32(value: str) -> int:
 
 def make_target(args: argparse.Namespace) -> DDR4Target | HBM2Target:
     """Create the memory target selected on the command line."""
-    if args.board == "u200":
+    if args.board in ("u200", "u250"):
         return DDR4Target(
             cachelines_per_row=128,
             column_stride=8,
@@ -79,7 +80,7 @@ def normalize_readback(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--board", required=True, choices=("u200", "u50", "u55c")
+        "--board", required=True, choices=("u200", "u250", "u50", "u55c")
     )
     parser.add_argument(
         "--pci-bdf", required=True, help="Complete PCI BDF, dddd:bb:ss.f"
@@ -118,7 +119,7 @@ def main() -> int:
     raw_readback = np.empty(raw_readback_bytes, dtype=np.uint8)
 
     with open_board(
-        target,
+        BoardType[args.board.upper()],
         pci_bdf=args.pci_bdf,
         xdma_channel=args.xdma_channel,
         host_interface=HostInterface.XDMA,
