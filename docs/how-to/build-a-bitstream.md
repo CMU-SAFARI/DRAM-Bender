@@ -35,10 +35,22 @@ the memory configuration is encoded in each bitstream's file name.
 
 1. Open the board's `.xpr` in the matching Vivado version.
 2. Let Vivado generate the IP output products on first open.
-3. **U200 only:** apply the DRAM Bender PHY patches to the generated DDR4 IP
-   sources by running `./apply_patches.sh` from `hw/projects/U200` after IP
-   generation. The script requires `dos2unix` and `patch`.
-4. Launch synthesis, implementation, and bitstream generation.
+3. **U200 only:** lock the generated DDR4 PHYs from the Vivado Tcl console.
+   Locking moves their generated sources next to the `.xci` files, where the
+   patch script expects them, and keeps Vivado from regenerating them:
+
+   ```tcl
+   foreach phy {phy_ddr4 phy_ddr4_udimm phy_rdimm_x8_dual} {
+       set_property IS_LOCKED true [get_files $phy.xci]
+   }
+   ```
+
+4. **U200 only:** apply the DRAM Bender PHY patches by running
+   `./apply_patches.sh` from `hw/projects/U200`. The script requires
+   `dos2unix` and `patch`, and must report no failed files. If Vivado already
+   synthesized the PHYs, reset their synthesis runs so that they use the
+   patched sources.
+5. Launch synthesis, implementation, and bitstream generation.
 
 ## Build in batch mode
 
