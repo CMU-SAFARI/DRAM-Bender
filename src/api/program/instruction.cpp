@@ -291,6 +291,9 @@ bool is_sleep(Inst inst) {
 }
 
 int count_ddr_reads(Inst inst) {
+  if (!is_ddr(inst)) {
+    return 0;
+  }
   int count = 0;
   for (size_t i = 0; i < 4; ++i) {
     Mininst mi = Mininst(inst >> (i * 16));
