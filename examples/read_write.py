@@ -48,6 +48,7 @@ def make_target(args: argparse.Namespace) -> DDR4Target | HBM2Target:
             cachelines_per_row=128,
             column_stride=8,
             words_per_cacheline=16,
+            board_type=BoardType[args.board.upper()],
         )
 
     target_type = HBM2U50Target if args.board == "u50" else HBM2U55CTarget
@@ -119,7 +120,7 @@ def main() -> int:
     raw_readback = np.empty(raw_readback_bytes, dtype=np.uint8)
 
     with open_board(
-        BoardType[args.board.upper()],
+        target,
         pci_bdf=args.pci_bdf,
         xdma_channel=args.xdma_channel,
         host_interface=HostInterface.XDMA,

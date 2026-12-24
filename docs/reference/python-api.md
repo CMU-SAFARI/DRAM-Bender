@@ -33,7 +33,7 @@ queried from the FPGA image.
 
 | Object | Board | Key fields |
 |---|---|---|
-| `drambender.api.DDR4Target` | U200, U250 | `cachelines_per_row`, `column_stride`, `words_per_cacheline`, `rank` |
+| `drambender.api.DDR4Target` | U200, U250 | `cachelines_per_row`, `column_stride`, `words_per_cacheline`, `rank`, `board_type` (default `BoardType.U200`) |
 | `drambender.api.HBM2U50Target` | U50 | `channel`, `pseudo_channel`, `sid` (1 SID, no broadcast) |
 | `drambender.api.HBM2U55CTarget` | U55C | `channel`, `pseudo_channel`, `sid` (2 SIDs, broadcast) |
 

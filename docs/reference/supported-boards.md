@@ -12,9 +12,8 @@ The DRAM command slot duration is what the software VM uses as
 `dram_inst_latency`; see the [timing model](isa.md#timing-model).
 
 Alveo U250 support is in progress. It uses external DDR4 with the same command
-slot as the U200. Build its programs with `DDR4Target`, and open the board with
-`BoardType.U250` or `board_configs.U250`, because `open_board(DDR4Target(...))`
-selects the U200. Its bitstream must be built from
+slot as the U200. Select it with `DDR4Target(board_type=BoardType.U250)`; without
+`board_type`, `DDR4Target` selects the U200. Its bitstream must be built from
 [`hw/projects/U250`](../../hw/projects/U250); see
 [Build an FPGA bitstream](../how-to/build-a-bitstream.md).
 

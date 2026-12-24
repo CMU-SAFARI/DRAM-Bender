@@ -14,8 +14,10 @@ you do not have one, start with [Getting started](getting-started.md).
 
 Use `DDR4Target` for U200 and U250, `HBM2U50Target` for U50, and
 `HBM2U55CTarget` for U55C. (`HBM2Target` is the abstract base of the HBM2
-targets; it cannot be instantiated directly.) Target objects carry the geometry
-and address-selection information used by target-aware program templates.
+targets; it cannot be instantiated directly.) `DDR4Target` selects the U200 by
+default; for a U250, pass `board_type=BoardType.U250`. Target objects carry the
+geometry and address-selection information used by target-aware program
+templates.
 
 ```python
 from drambender.api import DDR4Target, HBM2U55CTarget

@@ -6,8 +6,8 @@ from typing import Any, ClassVar
 
 from drambender._jit import ScalarAffineRef, ScalarParamRef, ScalarSentinel
 
-from ..._core import BoardConfig
-from ..board_configs import U200, U50, U55C
+from ..._core import BoardConfig, BoardType, MemoryType, get_board_config
+from ..board_configs import U50, U55C
 
 
 def _coerce_int(value: Any, *, name: str) -> int:
@@ -36,20 +36,23 @@ def _validate_int_field(value: Any, *, name: str, minimum: int, maximum: int | N
 
 @dataclass(frozen=True)
 class DDR4Target:
-    """Alveo U200 DDR4 target."""
+    """DDR4 target for the Alveo U200 or, with ``board_type=BoardType.U250``, the U250."""
 
     cachelines_per_row: int = 128
     column_stride: int = 8
     words_per_cacheline: int = 16
     rank: int = 0
-
-    _board_config: ClassVar[BoardConfig] = U200
+    board_type: BoardType = BoardType.U200
 
     def __post_init__(self) -> None:
         _validate_int_field(self.cachelines_per_row, name="DDR4Target.cachelines_per_row", minimum=1)
         _validate_int_field(self.column_stride, name="DDR4Target.column_stride", minimum=1)
         _validate_int_field(self.words_per_cacheline, name="DDR4Target.words_per_cacheline", minimum=1)
         _validate_int_field(self.rank, name="DDR4Target.rank", minimum=0)
+        if not isinstance(self.board_type, BoardType):
+            raise TypeError("DDR4Target.board_type must be a BoardType.")
+        if self.board_config.memory_type != MemoryType.DDR4:
+            raise ValueError(f"DDR4Target.board_type must be a DDR4 board, not {self.board_config.name}.")
 
     @property
     def columns_per_row(self) -> int:
@@ -57,8 +60,8 @@ class DDR4Target:
 
     @property
     def board_config(self) -> BoardConfig:
-        """Immutable hardware assumptions for the U200 bitstream."""
-        return self._board_config
+        """Immutable hardware assumptions for this target's bitstream."""
+        return get_board_config(self.board_type)
 
     @property
     def instruction_capacity(self) -> int:
