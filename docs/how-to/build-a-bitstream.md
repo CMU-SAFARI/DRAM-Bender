@@ -24,6 +24,7 @@ migrate cleanly across versions:
 | Board | Project | Vivado |
 |---|---|---|
 | Alveo U200 | `hw/projects/U200` | 2024.2 |
+| Alveo U250 | `hw/projects/U250` | 2024.2 |
 | Alveo U50 | `hw/projects/U50-HBM` | 2024.2 |
 | Alveo U55C | `hw/projects/U55-HBM` | 2024.2 |
 
@@ -35,7 +36,7 @@ the memory configuration is encoded in each bitstream's file name.
 
 1. Open the board's `.xpr` in the matching Vivado version.
 2. Let Vivado generate the IP output products on first open.
-3. **U200 only:** lock the generated DDR4 PHYs from the Vivado Tcl console.
+3. **U200 / U250:** lock the generated DDR4 PHYs from the Vivado Tcl console.
    Locking moves their generated sources next to the `.xci` files, where the
    patch script expects them, and keeps Vivado from regenerating them:
 
@@ -45,8 +46,8 @@ the memory configuration is encoded in each bitstream's file name.
    }
    ```
 
-4. **U200 only:** apply the DRAM Bender PHY patches by running
-   `./apply_patches.sh` from `hw/projects/U200`. The script requires
+4. **U200 / U250:** apply the DRAM Bender PHY patches by running
+   `./apply_patches.sh` from the board project directory. The script requires
    `dos2unix` and `patch`, and must report no failed files. If Vivado already
    synthesized the PHYs, reset their synthesis runs so that they use the
    patched sources.
@@ -71,6 +72,12 @@ vivado -mode batch -source ../../scripts/generate.tcl -tclargs <number_of_thread
 - **U50 / U55C (HBM2).** The HBM2 stacks are on the package, so there is no
   DIMM matching step. Select the channel configuration in the project to match
   the intended experiment setup.
+- **U250 (DDR4).** The project builds the `dual_udimmx8_udimmx8` top by
+  default. For two x4 RDIMMs, set `dual_rdimmx4_rdimmx4` as the top and enable
+  only `U250_DUAL_RDIMMX4_RDIMMX4.xdc` in the constraint set. The project
+  targets `xcu250-figd2104-2L-e` directly and uses explicit XDC constraints;
+  the AU250 board definition is not required. The dual x8 UDIMM configuration
+  meets timing in Vivado 2024.2.2 and has passed read/write tests on hardware.
 
 ## Validate before hardware runs
 

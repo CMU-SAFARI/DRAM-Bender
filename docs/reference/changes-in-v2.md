@@ -29,12 +29,12 @@ tree.
   around new top modules and constraints; generated IP output products, cached
   runs, and other Vivado clutter are no longer committed.
 - Alveo U250 support is in progress. `hw/projects/U250` contains a Vivado
-  project whose DRAM Bender sources are identical to the U200's, so on the
-  software side the U250 is driven like a U200: the DDR4 program target and
-  the U200 board configuration apply to it as-is. The project itself has not
-  yet been brought to the U200 baseline (Vivado 2024.2 upgrade, 32K
-  instruction memory, its own board configuration entry, and prebuilt
-  bitstreams are pending).
+  2024.2 project that uses the DRAM Bender sources of the U200, with 32K
+  instruction memory and constraints for dual x8 UDIMM and dual x4 RDIMM
+  configurations. On the software side the U250 is driven like a U200: the
+  DDR4 program target and the U200 board configuration apply to it as-is. The
+  dual x8 UDIMM configuration has passed read/write tests on hardware.
+  Prebuilt bitstreams are pending.
 - Program instruction capacities are now board-specific and documented: 32K
   instructions on U200 and U50, 128K on U55C (see the [ISA reference](isa.md)).
 - The HBM2 images expose 16 channels per board. The U55C additionally exposes
