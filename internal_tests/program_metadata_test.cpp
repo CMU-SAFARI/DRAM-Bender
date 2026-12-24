@@ -48,6 +48,18 @@ bool expect_conclude_invalid(const std::string& name,
   return false;
 }
 
+bool expect_read_count(const std::string& name,
+                       DRAMBender::Program program,
+                       int read_count) {
+  const DRAMBender::FinalProgram final_program = program.conclude();
+  if (final_program.instructions().front() == DRAMBender::SMC_INFO(read_count)) {
+    return true;
+  }
+
+  std::cerr << name << " does not announce " << read_count << " READ(s)\n";
+  return false;
+}
+
 }  // namespace
 
 int main() {
@@ -71,6 +83,20 @@ int main() {
     add_reads(program, 8);
     program.add_branch(DRAMBender::Program::BR_TYPE::BL, 1, 2, "READ_LOOP");
     ok &= expect_conclude_ok("looped read segment", std::move(program));
+  }
+
+  {
+    DRAMBender::Program program;
+    add_reads(program, 1);
+    program.add_inst(DRAMBender::SMC_SLEEP(0x9002));
+    ok &= expect_read_count("SLEEP with the READ code in slot 0", std::move(program), 1);
+  }
+
+  {
+    DRAMBender::Program program;
+    add_reads(program, 1);
+    program.add_inst(DRAMBender::SMC_SLEEP(0x90000002));
+    ok &= expect_read_count("SLEEP with the READ code in slot 1", std::move(program), 1);
   }
 
   return ok ? 0 : 1;
