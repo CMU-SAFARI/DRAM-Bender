@@ -124,6 +124,19 @@ def test_board_configs_are_bound_immutable_defaults() -> None:
             False,
         ),
         (
+            board_configs.U250,
+            "U250",
+            BoardType.U250,
+            MemoryType.DDR4,
+            32768,
+            1.5,
+            0,
+            0,
+            0,
+            False,
+            False,
+        ),
+        (
             board_configs.U50,
             "U50",
             BoardType.U50,
@@ -230,6 +243,23 @@ def test_explicit_ddr4_target_builds() -> None:
     _assert_row_events(program, bank=2, rank=0, commands=("PRE", "ACT", "WR", "RD"))
 
 
+def test_ddr4_target_selects_ddr4_board() -> None:
+    u250 = DDR4Target(board_type=BoardType.U250)
+    _assert(DDR4Target().board_config.name == "U200", "DDR4Target should default to U200")
+    _assert(u250.board_config.name == "U250", "DDR4Target ignored its board type")
+    _assert(
+        _tiny_program(target=u250).instructions() == _tiny_program(target=DDR4Target()).instructions(),
+        "U200 and U250 programs should encode identically",
+    )
+    for board_type, error in ((BoardType.U50, ValueError), ("U250", TypeError)):
+        try:
+            DDR4Target(board_type=board_type)
+        except error as exc:
+            _assert("DDR4Target.board_type" in str(exc), f"unclear board type error: {exc}")
+        else:
+            raise AssertionError(f"DDR4Target should reject board type {board_type}")
+
+
 def test_target_rank_default_and_explicit_override() -> None:
     p = ProgramBuilder(target=DDR4Target(rank=1))
     p.LI(0, "BAR")
@@ -298,6 +328,8 @@ def test_open_board_accepts_targets_and_board_type() -> None:
         open_board(HBM2U55CTarget(), "0000:81:00.0", 1, HostInterface.XDMA)
         open_board(BoardType.U200, "0001:01:00.0", 2, HostInterface.XDMA)
         open_board(board_configs.U50, "0000:82:00.0", 3, HostInterface.XDMA)
+        open_board(board_configs.U250, "0000:01:00.0", 1, HostInterface.XDMA)
+        open_board(DDR4Target(board_type=BoardType.U250), "0000:01:00.0", 0, HostInterface.XDMA)
     finally:
         board_api._native_open_board = original_native_open_board
 
@@ -307,6 +339,8 @@ def test_open_board_accepts_targets_and_board_type() -> None:
             (BoardType.U55C, "0000:81:00.0", 1, HostInterface.XDMA),
             (BoardType.U200, "0001:01:00.0", 2, HostInterface.XDMA),
             (BoardType.U50, "0000:82:00.0", 3, HostInterface.XDMA),
+            (BoardType.U250, "0000:01:00.0", 1, HostInterface.XDMA),
+            (BoardType.U250, "0000:01:00.0", 0, HostInterface.XDMA),
         ],
         f"unexpected open_board dispatch calls: {calls}",
     )
@@ -530,6 +564,7 @@ def main() -> int:
         test_board_configs_are_bound_immutable_defaults,
         test_builder_requires_explicit_target,
         test_explicit_ddr4_target_builds,
+        test_ddr4_target_selects_ddr4_board,
         test_target_rank_default_and_explicit_override,
         test_hbm2_target_selects_channel_bank_and_rank,
         test_hbm2_board_variant_capabilities,

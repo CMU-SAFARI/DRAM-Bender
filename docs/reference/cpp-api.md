@@ -1,8 +1,8 @@
 # C++ API Reference
 
 C++ applications open maintained designs with `BoardType::U200`,
-`BoardType::U50`, or `BoardType::U55C`. The corresponding concrete board
-classes are `DRAMBender::DDR4`, `DRAMBender::HBM2U50`, and
+`BoardType::U250`, `BoardType::U50`, or `BoardType::U55C`. The concrete board
+classes are `DRAMBender::DDR4` (U200 and U250), `DRAMBender::HBM2U50`, and
 `DRAMBender::HBM2U55C`. The public headers are under
 [`include/drambender/`](../../include/drambender/).
 

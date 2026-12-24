@@ -11,6 +11,7 @@ enum class BoardType {
   U200,
   U50,
   U55C,
+  U250,
 };
 
 constexpr std::string_view to_string(BoardType board_type) noexcept {
@@ -21,6 +22,8 @@ constexpr std::string_view to_string(BoardType board_type) noexcept {
       return "U50";
     case BoardType::U55C:
       return "U55C";
+    case BoardType::U250:
+      return "U250";
   }
 
   return "Unknown";

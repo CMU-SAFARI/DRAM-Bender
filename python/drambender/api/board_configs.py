@@ -13,6 +13,7 @@ from .._core import BoardConfig, BoardType, get_board_config
 U200: Final[BoardConfig] = get_board_config(BoardType.U200)
 U50: Final[BoardConfig] = get_board_config(BoardType.U50)
 U55C: Final[BoardConfig] = get_board_config(BoardType.U55C)
+U250: Final[BoardConfig] = get_board_config(BoardType.U250)
 
 
-__all__ = ["U200", "U50", "U55C"]
+__all__ = ["U200", "U50", "U55C", "U250"]

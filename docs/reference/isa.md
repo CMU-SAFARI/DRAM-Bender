@@ -11,6 +11,7 @@ The maximum number of submitted instructions per program depends on the board:
 | Board | Instruction capacity |
 |---|---|
 | Alveo U200 | 32,768 (32 K) |
+| Alveo U250 | 32,768 (32 K) |
 | Alveo U50 | 32,768 (32 K) |
 | Alveo U55C | 131,072 (128 K) |
 
@@ -70,6 +71,7 @@ DRAM command slot depends on the board design:
 | Board | DRAM command clock | Slot duration |
 |---|---|---|
 | Alveo U200 | 666.67 MHz | 1.5 ns |
+| Alveo U250 | 666.67 MHz | 1.5 ns |
 | Alveo U50 | 600 MHz | 1.67 ns (5/3 ns) |
 | Alveo U55C | 600 MHz | 1.67 ns (5/3 ns) |
 

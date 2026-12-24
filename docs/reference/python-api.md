@@ -13,6 +13,7 @@ The API provides one immutable `BoardConfig` for each maintained design:
 | Object | Board type | Memory type |
 |---|---|---|
 | `drambender.api.board_configs.U200` | `BoardType.U200` | `MemoryType.DDR4` |
+| `drambender.api.board_configs.U250` | `BoardType.U250` | `MemoryType.DDR4` |
 | `drambender.api.board_configs.U50` | `BoardType.U50` | `MemoryType.HBM2` |
 | `drambender.api.board_configs.U55C` | `BoardType.U55C` | `MemoryType.HBM2` |
 
@@ -32,7 +33,7 @@ queried from the FPGA image.
 
 | Object | Board | Key fields |
 |---|---|---|
-| `drambender.api.DDR4Target` | U200 | `cachelines_per_row`, `column_stride`, `words_per_cacheline`, `rank` |
+| `drambender.api.DDR4Target` | U200, U250 | `cachelines_per_row`, `column_stride`, `words_per_cacheline`, `rank`, `board_type` (default `BoardType.U200`) |
 | `drambender.api.HBM2U50Target` | U50 | `channel`, `pseudo_channel`, `sid` (1 SID, no broadcast) |
 | `drambender.api.HBM2U55CTarget` | U55C | `channel`, `pseudo_channel`, `sid` (2 SIDs, broadcast) |
 

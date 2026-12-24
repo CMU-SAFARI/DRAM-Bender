@@ -12,10 +12,12 @@ you do not have one, start with [Getting started](getting-started.md).
 
 ## Describe the memory target
 
-Use `DDR4Target` for U200, `HBM2U50Target` for U50, and `HBM2U55CTarget` for
-U55C. (`HBM2Target` is their abstract base; it cannot be instantiated
-directly.) Target objects carry the geometry and address-selection
-information used by target-aware program templates.
+Use `DDR4Target` for U200 and U250, `HBM2U50Target` for U50, and
+`HBM2U55CTarget` for U55C. (`HBM2Target` is the abstract base of the HBM2
+targets; it cannot be instantiated directly.) `DDR4Target` selects the U200 by
+default; for a U250, pass `board_type=BoardType.U250`. Target objects carry the
+geometry and address-selection information used by target-aware program
+templates.
 
 ```python
 from drambender.api import DDR4Target, HBM2U55CTarget
@@ -38,8 +40,8 @@ print(ddr4_target.board_config.summary())
 
 Each target's read-only `board_config` identifies the board design and the
 bitstream parameters assumed by the API. The maintained configurations are
-also available directly as `board_configs.U200`, `board_configs.U50`, and
-`board_configs.U55C`; see [Supported boards](../reference/supported-boards.md#board-configuration).
+also available directly as `board_configs.U200`, `board_configs.U250`,
+`board_configs.U50`, and `board_configs.U55C`; see [Supported boards](../reference/supported-boards.md#board-configuration).
 
 The HBM2 targets default to `columns_per_row=32`, `column_stride=1`, and
 `words_per_cacheline=16`; override them only when the bitstream differs.
@@ -102,7 +104,7 @@ print(trace.summarize_timings())
 ```
 
 The VM's reported times use the DRAM command slot of the program's target:
-1.5 ns (666.67 MHz) on U200 and 5/3 ns (600 MHz) on U50/U55C. Pass
+1.5 ns (666.67 MHz) on U200/U250 and 5/3 ns (600 MHz) on U50/U55C. Pass
 `dram_inst_latency` to `dry_run()` and `trace_dram_commands()` only to
 override that default; see the
 [timing model](../reference/isa.md#timing-model).

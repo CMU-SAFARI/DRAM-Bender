@@ -13,9 +13,9 @@ All board-facing examples overwrite the selected DRAM locations.
 
 [`read_write.py`](read_write.py) uses one Python program-building and execution
 workflow for all maintained boards. The `--board` argument selects external
-DDR4 on U200 or HBM2 on U50/U55C.
+DDR4 on U200/U250 or HBM2 on U50/U55C.
 
-U200:
+U200 (use `--board u250` for a U250):
 
 ```bash
 python examples/read_write.py \
@@ -48,7 +48,7 @@ python examples/read_write.py \
 ```
 
 The calls to `write_row`, `read_row`, `open_board`, `execute`, `receive_into`,
-and `synchronize` are common to all three boards. Target construction carries
+and `synchronize` are common to all boards. Target construction carries
 the board-specific memory geometry. HBM2 readback also needs one normalization
 step because each returned 64-byte block contains both pseudo-channels.
 
