@@ -429,83 +429,109 @@ static void engine_status_dump(struct xdma_engine *engine)
 	char *buf = buffer;
 	int len = 0;
 
-	len = sprintf(buf, "SG engine %s status: 0x%08x: ", engine->name, v);
+	/* Keep len within the buffer even when all status bits are set. */
+	len = scnprintf(buf, sizeof(buffer), "SG engine %s status: 0x%08x: ",
+			engine->name, v);
 
 	if ((v & XDMA_STAT_BUSY))
-		len += sprintf(buf + len, "BUSY,");
+		len += scnprintf(buf + len, sizeof(buffer) - len, "BUSY,");
 	if ((v & XDMA_STAT_DESC_STOPPED))
-		len += sprintf(buf + len, "DESC_STOPPED,");
+		len += scnprintf(buf + len, sizeof(buffer) - len,
+				 "DESC_STOPPED,");
 	if ((v & XDMA_STAT_DESC_COMPLETED))
-		len += sprintf(buf + len, "DESC_COMPL,");
+		len += scnprintf(buf + len, sizeof(buffer) - len, "DESC_COMPL,");
 
 	/* common H2C & C2H */
 	if ((v & XDMA_STAT_COMMON_ERR_MASK)) {
 		if ((v & XDMA_STAT_ALIGN_MISMATCH))
-			len += sprintf(buf + len, "ALIGN_MISMATCH ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "ALIGN_MISMATCH ");
 		if ((v & XDMA_STAT_MAGIC_STOPPED))
-			len += sprintf(buf + len, "MAGIC_STOPPED ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "MAGIC_STOPPED ");
 		if ((v & XDMA_STAT_INVALID_LEN))
-			len += sprintf(buf + len, "INVLIAD_LEN ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "INVLIAD_LEN ");
 		if ((v & XDMA_STAT_IDLE_STOPPED))
-			len += sprintf(buf + len, "IDLE_STOPPED ");
-		buf[len - 1] = ',';
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "IDLE_STOPPED ");
+		if (buf[len - 1] == ' ')
+			buf[len - 1] = ',';
 	}
 
 	if (engine->dir == DMA_TO_DEVICE) {
 		/* H2C only */
 		if ((v & XDMA_STAT_H2C_R_ERR_MASK)) {
-			len += sprintf(buf + len, "R:");
+			len += scnprintf(buf + len, sizeof(buffer) - len, "R:");
 			if ((v & XDMA_STAT_H2C_R_UNSUPP_REQ))
-				len += sprintf(buf + len, "UNSUPP_REQ ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "UNSUPP_REQ ");
 			if ((v & XDMA_STAT_H2C_R_COMPL_ABORT))
-				len += sprintf(buf + len, "COMPL_ABORT ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "COMPL_ABORT ");
 			if ((v & XDMA_STAT_H2C_R_PARITY_ERR))
-				len += sprintf(buf + len, "PARITY ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "PARITY ");
 			if ((v & XDMA_STAT_H2C_R_HEADER_EP))
-				len += sprintf(buf + len, "HEADER_EP ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "HEADER_EP ");
 			if ((v & XDMA_STAT_H2C_R_UNEXP_COMPL))
-				len += sprintf(buf + len, "UNEXP_COMPL ");
-			buf[len - 1] = ',';
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "UNEXP_COMPL ");
+			if (buf[len - 1] == ' ')
+				buf[len - 1] = ',';
 		}
 
 		if ((v & XDMA_STAT_H2C_W_ERR_MASK)) {
-			len += sprintf(buf + len, "W:");
+			len += scnprintf(buf + len, sizeof(buffer) - len, "W:");
 			if ((v & XDMA_STAT_H2C_W_DECODE_ERR))
-				len += sprintf(buf + len, "DECODE_ERR ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "DECODE_ERR ");
 			if ((v & XDMA_STAT_H2C_W_SLAVE_ERR))
-				len += sprintf(buf + len, "SLAVE_ERR ");
-			buf[len - 1] = ',';
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "SLAVE_ERR ");
+			if (buf[len - 1] == ' ')
+				buf[len - 1] = ',';
 		}
 
 	} else {
 		/* C2H only */
 		if ((v & XDMA_STAT_C2H_R_ERR_MASK)) {
-			len += sprintf(buf + len, "R:");
+			len += scnprintf(buf + len, sizeof(buffer) - len, "R:");
 			if ((v & XDMA_STAT_C2H_R_DECODE_ERR))
-				len += sprintf(buf + len, "DECODE_ERR ");
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "DECODE_ERR ");
 			if ((v & XDMA_STAT_C2H_R_SLAVE_ERR))
-				len += sprintf(buf + len, "SLAVE_ERR ");
-			buf[len - 1] = ',';
+				len += scnprintf(buf + len, sizeof(buffer) - len,
+						 "SLAVE_ERR ");
+			if (buf[len - 1] == ' ')
+				buf[len - 1] = ',';
 		}
 	}
 
 	/* common H2C & C2H */
 	if ((v & XDMA_STAT_DESC_ERR_MASK)) {
-		len += sprintf(buf + len, "DESC_ERR:");
+		len += scnprintf(buf + len, sizeof(buffer) - len, "DESC_ERR:");
 		if ((v & XDMA_STAT_DESC_UNSUPP_REQ))
-			len += sprintf(buf + len, "UNSUPP_REQ ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "UNSUPP_REQ ");
 		if ((v & XDMA_STAT_DESC_COMPL_ABORT))
-			len += sprintf(buf + len, "COMPL_ABORT ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "COMPL_ABORT ");
 		if ((v & XDMA_STAT_DESC_PARITY_ERR))
-			len += sprintf(buf + len, "PARITY ");
+			len += scnprintf(buf + len, sizeof(buffer) - len, "PARITY ");
 		if ((v & XDMA_STAT_DESC_HEADER_EP))
-			len += sprintf(buf + len, "HEADER_EP ");
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "HEADER_EP ");
 		if ((v & XDMA_STAT_DESC_UNEXP_COMPL))
-			len += sprintf(buf + len, "UNEXP_COMPL ");
-		buf[len - 1] = ',';
+			len += scnprintf(buf + len, sizeof(buffer) - len,
+					 "UNEXP_COMPL ");
+		if (buf[len - 1] == ' ')
+			buf[len - 1] = ',';
 	}
 
-	buf[len - 1] = '\0';
+	if (buf[len - 1] == ',' || buf[len - 1] == ' ')
+		buf[len - 1] = '\0';
 	pr_info("%s\n", buffer);
 }
 

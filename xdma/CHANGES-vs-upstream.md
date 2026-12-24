@@ -41,6 +41,8 @@ The stock Xilinx driver does not contain that path.
 - The kernel module is named `drambender_xdma`.
 - A read of a C2H node returns a byte stream from a cyclic ring, not a fixed-size transfer.
 - A second open of one H2C or C2H endpoint returns `-EBUSY`.
+- Status diagnostics use bounded formatting. Long decoded messages are truncated
+  instead of overflowing the stack buffer, including when H2C status is `0xffffffff`.
 
 ## Deployment tooling
 
