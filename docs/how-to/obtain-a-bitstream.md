@@ -15,7 +15,7 @@ The submodule provides one directory per supported board:
 - `hw/prebuilt/XCU55/` — Alveo U55C (HBM2)
 
 The memory configuration is encoded in each bitstream's file name (for
-example, `XCU200_C1_UDIMM_ANYRANK_x8.bit`). The bitstreams repository
+example, `XCU200_C3_UDIMM_ANYRANK_x8.bit`). The bitstreams repository
 documents the test status of each released file.
 
 To build a bitstream yourself instead, see
