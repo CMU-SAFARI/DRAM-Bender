@@ -51,9 +51,9 @@
 #    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/instr_blk_mem/instr_blk_mem.xci"
 #    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/instr_blk_mem_sim/instr_blk_mem_sim.xci"
 #    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/pr_read_mem/pr_read_mem.xci"
-#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_c1.xdc"
-#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C1_UDIMM.xdc"
-#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/C1_RDIMM_X8_DUAL.xdc"
+#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_RDIMMX4.xdc"
+#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_UDIMMX8.xdc"
+#    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_RDIMMX8.xdc"
 #    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_DUAL_UDIMMX8_RDIMMX4.xdc"
 #    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_DUAL_UDIMMX8_UDIMMX8.xdc"
 #
@@ -112,9 +112,9 @@ proc checkRequiredFiles { origin_dir} {
    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/instr_blk_mem/instr_blk_mem.xci" \
    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/instr_blk_mem_sim/instr_blk_mem_sim.xci" \
    "/home/orhun/DRAM-Bender/hw/projects/U200/U200.srcs/sources_1/ip/pr_read_mem/pr_read_mem.xci" \
-   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_c1.xdc" \
-   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C1_UDIMM.xdc" \
-   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/C1_RDIMM_X8_DUAL.xdc" \
+   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_RDIMMX4.xdc" \
+   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_UDIMMX8.xdc" \
+   "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_C3_RDIMMX8.xdc" \
    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_DUAL_UDIMMX8_RDIMMX4.xdc" \
    "/home/orhun/DRAM-Bender/hw/projects/U200/constraints/U200_DUAL_UDIMMX8_UDIMMX8.xdc" \
   ]
@@ -579,25 +579,25 @@ if {[string equal [get_filesets -quiet constrs_1] ""]} {
 set obj [get_filesets constrs_1]
 
 # Add/Import constrs file and set constrs file properties
-set file "[file normalize "$origin_dir/constraints/U200_c1.xdc"]"
+set file "[file normalize "$origin_dir/constraints/U200_C3_RDIMMX4.xdc"]"
 set file_imported [import_files -fileset constrs_1 [list $file]]
-set file "constraints/U200_c1.xdc"
+set file "constraints/U200_C3_RDIMMX4.xdc"
 set file_obj [get_files -of_objects [get_filesets constrs_1] [list "*$file"]]
 set_property -name "file_type" -value "XDC" -objects $file_obj
 set_property -name "is_enabled" -value "0" -objects $file_obj
 
 # Add/Import constrs file and set constrs file properties
-set file "[file normalize "$origin_dir/constraints/U200_C1_UDIMM.xdc"]"
+set file "[file normalize "$origin_dir/constraints/U200_C3_UDIMMX8.xdc"]"
 set file_imported [import_files -fileset constrs_1 [list $file]]
-set file "constraints/U200_C1_UDIMM.xdc"
+set file "constraints/U200_C3_UDIMMX8.xdc"
 set file_obj [get_files -of_objects [get_filesets constrs_1] [list "*$file"]]
 set_property -name "file_type" -value "XDC" -objects $file_obj
 set_property -name "is_enabled" -value "0" -objects $file_obj
 
 # Add/Import constrs file and set constrs file properties
-set file "[file normalize "$origin_dir/constraints/C1_RDIMM_X8_DUAL.xdc"]"
+set file "[file normalize "$origin_dir/constraints/U200_C3_RDIMMX8.xdc"]"
 set file_imported [import_files -fileset constrs_1 [list $file]]
-set file "constraints/C1_RDIMM_X8_DUAL.xdc"
+set file "constraints/U200_C3_RDIMMX8.xdc"
 set file_obj [get_files -of_objects [get_filesets constrs_1] [list "*$file"]]
 set_property -name "file_type" -value "XDC" -objects $file_obj
 set_property -name "is_enabled" -value "0" -objects $file_obj

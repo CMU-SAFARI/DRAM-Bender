@@ -309,21 +309,21 @@
     </FileSet>
     <FileSet Name="constrs_1" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
       <Filter Type="Constrs"/>
-      <File Path="$PPRDIR/constraints/U200_c1.xdc">
+      <File Path="$PPRDIR/constraints/U200_C3_RDIMMX4.xdc">
         <FileInfo>
           <Attr Name="UserDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/constraints/U200_C1_UDIMM.xdc">
+      <File Path="$PPRDIR/constraints/U200_C3_UDIMMX8.xdc">
         <FileInfo>
           <Attr Name="UserDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/constraints/C1_RDIMM_X8_DUAL.xdc">
+      <File Path="$PPRDIR/constraints/U200_C3_RDIMMX8.xdc">
         <FileInfo>
           <Attr Name="UserDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
