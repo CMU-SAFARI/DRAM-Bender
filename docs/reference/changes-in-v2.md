@@ -33,7 +33,6 @@ tree.
   instruction memory and constraints for dual x8 UDIMM and dual x4 RDIMM
   configurations. In software, `DDR4Target(board_type=BoardType.U250)` selects
   it. The dual x8 UDIMM configuration has passed read/write tests on hardware.
-  Prebuilt bitstreams are pending.
 - Program instruction capacities are now board-specific and documented: 32K
   instructions on U200, U250, and U50, 128K on U55C (see the [ISA reference](isa.md)).
 - The HBM2 images expose 16 channels per board. The U55C additionally exposes
@@ -41,7 +40,7 @@ tree.
 - Prebuilt bitstreams moved out of the main repository into the
   [`dram-bender-prebuilt-bitstreams`](https://github.com/CMU-SAFARI/dram-bender-prebuilt-bitstreams)
   submodule, mounted at `hw/prebuilt` with per-board directories `XCU200/`,
-  `XCU50/`, and `XCU55/`.
+  `XCU250/`, `XCU50/`, and `XCU55/`.
 
 ## Repository layout
 

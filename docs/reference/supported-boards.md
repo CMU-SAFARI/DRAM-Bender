@@ -13,16 +13,15 @@ The DRAM command slot duration is what the software VM uses as
 
 Alveo U250 support is in progress. It uses external DDR4 with the same command
 slot as the U200. Select it with `DDR4Target(board_type=BoardType.U250)`; without
-`board_type`, `DDR4Target` selects the U200. Its bitstream must be built from
-[`hw/projects/U250`](../../hw/projects/U250); see
-[Build an FPGA bitstream](../how-to/build-a-bitstream.md).
+`board_type`, `DDR4Target` selects the U200. Its Vivado project is
+[`hw/projects/U250`](../../hw/projects/U250).
 
 C++ applications use `BoardType::U200`, `BoardType::U250`, `BoardType::U50`, or
 `BoardType::U55C` with `create_board()`. The concrete classes are
 `DDR4` (U200 and U250), `HBM2U50`, and `HBM2U55C`.
 
-Prebuilt bitstreams for the boards in the table are provided through the
-`hw/prebuilt` submodule; see [Obtain a bitstream](../how-to/obtain-a-bitstream.md).
+Prebuilt bitstreams for the boards in the table and for the U250 are provided
+through the `hw/prebuilt` submodule; see [Obtain a bitstream](../how-to/obtain-a-bitstream.md).
 
 ## Board configuration
 
